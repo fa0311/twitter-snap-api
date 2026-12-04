@@ -77,6 +77,10 @@ export const createApp = async () => {
   app.use("*", cors());
   app.use("*", secureHeaders());
   app.use("*", prettyJSON());
+  app.onError((err, c) => {
+    console.error(err);
+    return c.text(err.message, 500);
+  });
 
   app.get("/docs", swaggerUI({ url: `/openapi.json` }));
   app.get("/openapi.json", openAPIRouteHandler(app));
