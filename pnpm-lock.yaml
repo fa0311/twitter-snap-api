@@ -1909,11 +1909,11 @@ packages:
     engines: {node: '>=18.0.0'}
     hasBin: true
 
-  twitter-openapi-typescript-generated@0.1.8:
-    resolution: {integrity: sha512-XI+vfHHDke9LqeOIwjsZynt2nDCShmy5N5ZTl3i+2lATIPj5LsMQwvSGNn9a60CcadYg8XLAC8F7Su1XTCN0/w==}
+  twitter-openapi-typescript-generated@0.1.11:
+    resolution: {integrity: sha512-9d74AMA4qCsa4XIvlFYtkVGemI1qNkio1PjDScilOS0qjSm88wHtXSOKQgNznvazXrO30LKa5CPEW/tOa+l/Xw==}
 
-  twitter-openapi-typescript@0.1.8:
-    resolution: {integrity: sha512-TsmUWzW8sptb4UBdC3UMktiYjVHmLfyUTfshM9Gn4wljdMYQAcLRpUslQF5h2XJrLPpMON+xN0O11249U6qzsw==}
+  twitter-openapi-typescript@0.1.11:
+    resolution: {integrity: sha512-iSH9/4MKamD0Qx54aCxCD6Bpn9ippfmHzyU4C2slwuyJk/SDHMdTB348lWPoMvFgVLL4tOj9/qiSYr5P9PQA8A==}
 
   twitter-snap@0.4.3:
     resolution: {integrity: sha512-DelXQW4UHcjmj0RWTY8zqRS0MOe6WbaGxwi+QIt3pOAICkjRPeqqFAwYETYtZc82cZso+JkkvYDFds9XtHizNw==}
@@ -3481,11 +3481,11 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
 
-  twitter-openapi-typescript-generated@0.1.8: {}
+  twitter-openapi-typescript-generated@0.1.11: {}
 
-  twitter-openapi-typescript@0.1.8:
+  twitter-openapi-typescript@0.1.11:
     dependencies:
-      twitter-openapi-typescript-generated: 0.1.8
+      twitter-openapi-typescript-generated: 0.1.11
       x-client-transaction-id-generater: 0.0.7
 
   twitter-snap@0.4.3(supports-color@8.1.1)(yauzl@2.10.0):
@@ -3509,8 +3509,8 @@ snapshots:
       puppeteer: 25.16.0(yauzl@2.10.0)
       react: 19.3.1
       satori: 0.63.2
-      twitter-openapi-typescript: 0.1.8
-      twitter-openapi-typescript-generated: 0.1.8
+      twitter-openapi-typescript: 0.1.11
+      twitter-openapi-typescript-generated: 0.1.11
     transitivePeerDependencies:
       - bufferutil
       - proxy-agent
