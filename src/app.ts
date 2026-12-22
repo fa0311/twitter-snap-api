@@ -9,11 +9,24 @@ import { logger } from "hono/logger";
 import { prettyJSON } from "hono/pretty-json";
 import { secureHeaders } from "hono/secure-headers";
 import { describeRoute, openAPIRouteHandler } from "hono-openapi";
+import { colorThemeList } from "twitter-snap";
 import { env } from "./env.js";
 import { createMutex } from "./mutex.js";
 import { checkEncoder, checkEncoders, createTwitterSnapClient } from "./snap.js";
 
-const getSchema = z.object({
+const pixivSchema = z.object({
+  theme: z.enum(Object.keys(colorThemeList)).optional(),
+});
+
+const twitterSchema = pixivSchema.extend({
+  translate: z
+    .string()
+    .regex(/^[a-z]{2,3}(-[a-z]{2,4})?$/i)
+    .optional(), // x.com language code
+  thread: z.stringbool().optional(),
+});
+
+const getSchema = twitterSchema.extend({
   url: z.string(),
 });
 
@@ -125,7 +138,7 @@ export const createApp = async () => {
   app.get(
     "/url",
     describeRoute({
-      description: "Say hello to the user",
+      description: "Render a post or an artwork",
       responses: {
         200: {
           description: "Successful response",
@@ -135,26 +148,26 @@ export const createApp = async () => {
     }),
     zValidator("query", getSchema),
     async (c) => {
-      const { url } = c.req.valid("query");
+      const { url, ...options } = c.req.valid("query");
       const [dir, path] = await mutex.runExclusive(async () => {
-        return await snap.url(url);
+        return await snap.url(url, options);
       });
       return snapResponse(dir, path);
     },
   );
 
-  app.get("/twitter/:id", async (c) => {
+  app.get("/twitter/:id", zValidator("query", twitterSchema), async (c) => {
     const { id } = c.req.param();
     const [dir, path] = await mutex.runExclusive(async () => {
-      return await snap.twitter(id);
+      return await snap.twitter(id, c.req.valid("query"));
     });
     return snapResponse(dir, path);
   });
 
-  app.get("/pixiv/:id", async (c) => {
+  app.get("/pixiv/:id", zValidator("query", pixivSchema), async (c) => {
     const { id } = c.req.param();
     const [dir, path] = await mutex.runExclusive(async () => {
-      return await snap.pixiv(id);
+      return await snap.pixiv(id, c.req.valid("query"));
     });
     return snapResponse(dir, path);
   });

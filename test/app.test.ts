@@ -57,6 +57,26 @@ describe("Integration Test", {
     await writeFile("twitter.png", res.body!);
   });
 
+  test("GET image /twitter with theme and translate", async () => {
+    const app = await createApp();
+    const url = fromParam("/twitter/2113567187046993971", {
+      theme: "RenderXReference",
+      translate: "en",
+    });
+    const res = await app.request(url, { method: "GET" });
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Content-Type")).toBe("image/png");
+    expect(res.body).toBeInstanceOf(ReadableStream);
+    await writeFile("twitter-translate.png", res.body!);
+  });
+
+  test("GET /twitter not found", async () => {
+    const app = await createApp();
+    const res = await app.request("/twitter/114514", { method: "GET" });
+    expect(res.status).toBe(500);
+    expect(await res.text()).toBe("Post not found");
+  });
+
   test("GET video /twitter", async () => {
     const app = await createApp();
     const res = await app.request("/twitter/1649043715686793218", { method: "GET" });

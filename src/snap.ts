@@ -31,24 +31,34 @@ export type EncoderCheckResult = EncoderCheckTarget & {
   available: boolean;
 };
 
+export type SnapOptions = {
+  theme?: string;
+  translate?: string;
+  thread?: boolean;
+};
+
 export const createTwitterSnapClient = async (config: createTwitterSnapClientParams) => {
   const outputDir = config.outputDir ?? ".temp";
   const api = getSnapAppRenderWithCache({});
 
-  const url = async (url: string) => {
+  const url = async (url: string, options: SnapOptions = {}) => {
     const rand = getRand();
+    const theme = options.theme ?? "RenderOceanBlueColor";
     const data = await api({
       url: url,
       limit: 1,
       cookiesFile: config.cookiesFile,
       sessionType: "file",
+      translate: options.translate,
+      thread: options.thread,
       callback: async (run) => {
         const output = await run({
           ffmpegTimeout: 30000,
           output: `${outputDir}/${rand}/{id}.{if-photo:png:mp4}`,
-          theme: "RenderOceanBlueColor",
+          theme,
+          translate: options.translate,
           scale: 2,
-          width: 1440,
+          width: theme.startsWith("RenderXReference") ? 1200 : 1440, // x.com's column is 600px
           ffmpegAdditonalOption: config.ffmpegAdditonalOption,
         });
         await output.file.tempCleanup();
@@ -64,11 +74,11 @@ export const createTwitterSnapClient = async (config: createTwitterSnapClientPar
     throw new Error("Failed to get snapshot");
   };
 
-  const twitter = async (id: string) => {
-    return await url(`https://x.com/elonmusk/status/${id}`);
+  const twitter = async (id: string, options?: SnapOptions) => {
+    return await url(`https://x.com/elonmusk/status/${id}`, options);
   };
-  const pixiv = async (id: string) => {
-    return await url(`https://www.pixiv.net/artworks/${id}`);
+  const pixiv = async (id: string, options?: SnapOptions) => {
+    return await url(`https://www.pixiv.net/artworks/${id}`, options);
   };
   return { url, twitter, pixiv };
 };
