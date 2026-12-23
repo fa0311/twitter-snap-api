@@ -43,7 +43,7 @@ export const createTwitterSnapClient = async (config: createTwitterSnapClientPar
 
   const url = async (url: string, options: SnapOptions = {}) => {
     const rand = getRand();
-    const theme = options.theme ?? "RenderOceanBlueColor";
+    const theme = options.theme ?? "RenderOceanBlueDarkColor";
     const data = await api({
       url: url,
       limit: 1,
